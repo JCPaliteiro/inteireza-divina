@@ -193,6 +193,18 @@ footer img{width:150px;height:auto;margin:22px auto 0;display:block}
 
 /* v2 · Padrão de Páginas: rodapé legal */
 .legal{margin:12px 0 0;font-size:13px;line-height:1.6;text-align:inherit}.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 2px}
+
+/* v2 · lista de espera */
+.lista{max-width:460px;margin:26px auto 0;background:#fff;border:1px solid #e6d9be;border-radius:16px;padding:22px 22px 18px;text-align:left;box-shadow:0 16px 40px rgba(120,90,40,.12);color:#2a2018}
+.lista .lista-txt{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;line-height:1.4;color:#2e2454;margin:0 0 6px}
+.lista label{display:block;font-size:15px;font-weight:600;color:#2a2018;margin:14px 0 6px}
+.lista input[type=text],.lista input[type=email]{box-sizing:border-box;width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #a8977a;border-radius:10px;background:#fffdf8;color:#2a2018}
+.lista button{margin-top:18px;cursor:pointer;border:0}
+.lista .lista-priv{font-size:13.5px;line-height:1.5;color:#5f5446;margin:14px 0 0}
+.lista .lista-priv a{color:inherit;text-decoration:underline;display:inline-block;padding:2px 0}
+.lista .lista-err{color:#9b2c2c;font-size:15px;margin:12px 0 0}
+.lista .lista-ok{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;line-height:1.45;color:#2e2454;margin:0}
+[data-hoje] [hidden],.lista [hidden]{display:none!important}
 </style>
 
 </head>
@@ -391,7 +403,23 @@ footer img{width:150px;height:auto;margin:22px auto 0;display:block}
         <div class="next">Próximo valor</div>
       </div>
     </div>
-    <p class="closed-msg note" hidden>As inscrições para este curso estão encerradas.</p>
+    
+    <div class="lista" id="lista-de-espera" hidden>
+      <p class="lista-txt">O EU SOU · Inteireza Divina de 24 de outubro já aconteceu. A próxima edição será anunciada primeiro a quem estiver na lista de espera.</p>
+      <form class="mlf-espera" action="https://assets.mailerlite.com/jsonp/909226/forms/205218666358245003/subscribe" method="post" target="ml-sink-espera">
+        <label for="le-nome">O teu nome</label>
+        <input id="le-nome" name="fields[name]" type="text" autocomplete="given-name" required>
+        <label for="le-email">O teu email</label>
+        <input id="le-email" name="fields[email]" type="email" autocomplete="email" required>
+        <input type="hidden" name="ml-submit" value="1">
+        <input type="hidden" name="anticsrf" value="true">
+        <button class="btn" type="submit">Guardar o meu lugar</button>
+        <p class="lista-priv">Uso o teu email só para te avisar quando abrir a próxima edição do EU SOU · Inteireza Divina. Podes sair quando quiseres. <a href="https://www.joaopaliteiro.com/portugu%C3%AAs/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a></p>
+      </form>
+      <p class="lista-err" hidden>Não consegui enviar. Verifica o email e tenta outra vez, por favor.</p>
+      <p class="lista-ok" role="status" hidden><b>Já está! ✨</b> Ficaste na lista de espera. Enviei-te um email para confirmares: se não o vires em 5 minutos, procura no Spam ou em Promoções.</p>
+    </div>
+    <iframe name="ml-sink-espera" title="envio" hidden></iframe>
     <div class="grid2" style="margin-top:20px">
       <div class="fine-card">
         <h3>Vem com quem amas</h3>
@@ -513,7 +541,7 @@ const ext = (a,h) => { if(!a) return; a.href=h; a.target="_blank"; a.rel="noopen
     ext(card.querySelector(".buy-btn"), LINKS[n] || wa("Olá João! Quero o meu lugar no Curso "+CURSO+", a "+p+" ("+n+"). Podes enviar-me os dados para pagar por MB WAY, PayPal ou transferência bancária?"));
   });
   const p = first ? first.dataset.price : "";
-  if (!first) document.querySelector(".closed-msg").hidden = false;
+  if (!first) document.querySelector("#lista-de-espera").hidden = false;
   ext(document.querySelector("[data-duo]"), wa("Olá João! Quero inscrever-me no Curso "+CURSO+" e trazer quem amo (paga metade)."));
   ext(document.querySelector("[data-other]"), wa("Olá João! Quero inscrever-me no Curso "+CURSO+(p?" ("+p+")":"")+". Podes enviar-me os dados para pagar por MB WAY, PayPal ou transferência bancária?"));
   ext(document.querySelector("[data-write]"), wa("Olá João! Tenho uma pergunta sobre o Curso "+CURSO+"."));
@@ -535,5 +563,20 @@ const ext = (a,h) => { if(!a) return; a.href=h; a.target="_blank"; a.rel="noopen
 </script>
 
 <script src="pixel.js" defer></script>
+<script>
+/* v2 · lista de espera: envia para o MailerLite sem sair da página */
+(function(){
+  var f=document.querySelector('form.mlf-espera'); if(!f) return;
+  var box=f.closest('.lista'), ok=box.querySelector('.lista-ok'), err=box.querySelector('.lista-err'), b=f.querySelector('button'), lbl=b.textContent;
+  function done(){ f.hidden=true; box.querySelector('.lista-txt').hidden=true; ok.hidden=false; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault(); b.disabled=true; b.textContent='A enviar…'; err.hidden=true;
+    fetch(f.action,{method:'POST',body:new FormData(f)})
+      .then(function(r){return r.json();})
+      .then(function(j){ if(j&&j.success) done(); else { b.disabled=false; b.textContent=lbl; err.hidden=false; } })
+      .catch(function(){ f.submit(); done(); });
+  });
+})();
+</script>
 </body>
 </html>
