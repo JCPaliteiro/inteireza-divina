@@ -26,7 +26,7 @@
   --indigo:#2E2454;
   --indigo-soft:#4A3B7A;
   --gold:#C9A063;
-  --gold-deep:#8a6a2f;
+  --gold-deep:#80632c;
   --teal:#3fc3c9;
   --violet:#8f5bd6;
   --sun:#f2c14e;
@@ -154,7 +154,7 @@ table.schedule tr.pause td{color:var(--ink-soft);font-style:italic}
 .btn{font-size:17px;padding:16px 32px}
 .btn.ghost{background:#fff;color:var(--indigo);border:1.5px solid var(--indigo);box-shadow:none}
 .fine-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
-.fine-card h4{font-family:var(--caps);font-size:14.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 8px}
+.fine-card h3,.fine-card h4{font-family:var(--caps);font-size:14.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);margin:0 0 8px}
 .fine-card p{margin:0 0 10px;font-size:16px;color:var(--ink-soft)}
 .fine-card a.link{font-weight:500}
 
@@ -190,6 +190,9 @@ footer .sig{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:v
 footer .meta{margin:10px auto 0;font-size:15px;color:var(--ink-soft);max-width:560px}
 footer img{width:150px;height:auto;margin:22px auto 0;display:block}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* v2 · Padrão de Páginas: rodapé legal */
+.legal{margin:12px 0 0;font-size:13px;line-height:1.6;text-align:inherit}.legal a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 2px}
 </style>
 
 </head>
@@ -212,6 +215,7 @@ footer img{width:150px;height:auto;margin:22px auto 0;display:block}
     </div>
     <div class="orbs" aria-hidden="true"><div class="o o1"></div><div class="o o2"></div><div class="o o3"></div><div class="core"></div></div>
   </header>
+  <main>
 
   <section id="convite">
     <div class="card">
@@ -346,7 +350,7 @@ footer img{width:150px;height:auto;margin:22px auto 0;display:block}
       <h2>O dia, em três movimentos</h2>
     </div>
     <div class="card">
-      <div class="tbl"><table class="schedule">
+      <div class="tbl" tabindex="0" role="region" aria-label="Calendário"><table class="schedule">
         <thead><tr><th>Horário</th><th>Movimento</th></tr></thead>
         <tbody>
           <tr><td class="h">14h30 – 16h10</td><td>I · Identidade Divina: Eu Sou</td></tr>
@@ -390,12 +394,12 @@ footer img{width:150px;height:auto;margin:22px auto 0;display:block}
     <p class="closed-msg note" hidden>As inscrições para este curso estão encerradas.</p>
     <div class="grid2" style="margin-top:20px">
       <div class="fine-card">
-        <h4>Vem com quem amas</h4>
+        <h3>Vem com quem amas</h3>
         <p>Cada pessoa que trouxeres paga metade do valor em vigor nesse momento. Escreve-me pelo WhatsApp com os nomes e envio-te o código.</p>
         <a class="link" data-duo href="#">Quero trazer quem amo</a>
       </div>
       <div class="fine-card">
-        <h4>Como pagar</h4>
+        <h3>Como pagar</h3>
         <p>Podes pagar por MB WAY, PayPal ou transferência bancária. Ao tocares no botão, abre-se uma conversa comigo no WhatsApp e envio-te os dados.</p>
         <a class="link" data-other href="#">Pedir os dados de pagamento</a>
       </div>
@@ -481,12 +485,15 @@ footer img{width:150px;height:auto;margin:22px auto 0;display:block}
     </div>
   </section>
 
+  </main>
+
   <footer>
     <div class="sig">Com Amor, João Carlos</div>
     <p class="meta">João Carlos Paliteiro – Canal da Luz Divina · Instagram @joao_carlos_paliteiro</p>
     <p class="meta">Trabalho espiritual de natureza complementar. Não substitui diagnóstico nem tratamento médico ou psicológico, nem garante resultados específicos.</p>
-    <img src="logo-horizontal.png" alt="BEYOND">
-  </footer>
+    <img src="logo-horizontal.png" alt="BEYOND" width="560" height="145" loading="lazy">
+    <p class="legal"><a href="https://joaopaliteiro.com/portugu%C3%AAs/pol%C3%ADtica-de-privacidade" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="https://joaopaliteiro.com/portugu%C3%AAs/termos-e-condi%C3%A7oes" target="_blank" rel="noopener">Termos e Condições</a></p>
+</footer>
 </div>
 
 <script>
